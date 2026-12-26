@@ -34,7 +34,8 @@ blackBtn.dispatchEvent(blackEvent)
 
 function setGrid(gridChoice){
     if (input.value == "")return
-  if(input.value > 100) return alert("Enter value less than or equal to 100")
+  if(input.value > 100) return alert("Error: Enter value less than or equal to 100")
+  if(input.value < 0) return alert("Error: Enter a positive number)
     workingArea.style.border = "2px solid black"
     box.style.width = `${500/gridChoice}px`
     box.style.height = `${500/gridChoice}px`
