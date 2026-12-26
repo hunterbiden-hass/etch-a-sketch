@@ -9,8 +9,9 @@
 
 
 
+let btn = document.querySelectorAll(".btn")
 
-
+let black = document.querySelector("#black-btn")
 
 let workingArea = document.querySelector("#working-area");
 let box = document.createElement("div")
@@ -31,9 +32,11 @@ let colorSelect = document.querySelector("#select")
    
 
 function setGrid(gridChoice){
-    workingArea.style.border = "1px solid black"
+    if (input.value == "")return
+    workingArea.style.border = "2px solid black"
     box.style.width = `${500/gridChoice}px`
     box.style.height = `${500/gridChoice}px`
+    box.style.flexGrow = "1"
 for (let i = 0; i < gridChoice * gridChoice; i++){
     workingArea.append(box.cloneNode(true))
     
@@ -50,6 +53,7 @@ for (let i = 0; i < gridChoice * gridChoice; i++){
 
     }
     else if(current == "shadeOfBlack"){
+        
         e.target.style.backgroundColor =currentColor[colorCount1]
         console.log(currentColor[colorCount1])
         colorCount1++
@@ -85,22 +89,28 @@ form.addEventListener("submit", (e)=>{
      workingArea.style.border = ""
      items = document.querySelectorAll(".box-class")
     items.forEach(item => item.remove())
+     btn.forEach(bt=>bt.classList.toggle("btn2",false))
+     black.style.backgroundColor = "red"
 
 
 })
 let rainbowBtn = document.querySelector("#rainbow-btn")
 let blackShadingBtn = document.querySelector("#black-shading-btn")
 
-colorSelect.addEventListener("click", (e)=>{    
+colorSelect.addEventListener("click", (e)=>{
+    black.style.backgroundColor = ""    
     if(e.target.id =="rainbow-btn") {currentColor =["red","orange","yellow","green","blue","indigo","violet"];
         current = "rainbow"
+        btn.forEach(bt=>bt.classList.toggle("btn2",e.target == bt))
     };
     if(e.target.id == "black-shading-btn"){
         currentColor =["#555D50", "#36454F", "#353839", "#343434", "#1B1B1B", "#010203", "#000000"];
         current = "shadeOfBlack"
+        btn.forEach(bt=>bt.classList.toggle("btn2",e.target == bt))
     }
     if(e.target.id == "black-btn"){currentColor= "black"
         current = "black"
+        btn.forEach(bt=>bt.classList.toggle("btn2",e.target == bt))
         
     }
 
@@ -110,6 +120,7 @@ let blackBtn = document.querySelector("#black-btn")
 const blackEvent = new Event("specialClick")
 blackBtn.addEventListener("specialClick", (e)=>{
 currentColor = "black"
+black.style.backgroundColor = "red"
 
 })
 blackBtn.dispatchEvent(blackEvent)
