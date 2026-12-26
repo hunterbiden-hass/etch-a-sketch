@@ -24,7 +24,7 @@ let colorSelect = document.querySelector("#select")
 const blackEvent = new Event("specialClick")
 blackBtn.addEventListener("specialClick", (e)=>{
 currentColor = "black"
-blackBtn.style.backgroundColor = "red"
+black.style.backgroundColor = "red"
 
 })
 blackBtn.dispatchEvent(blackEvent)
