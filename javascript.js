@@ -2,7 +2,7 @@
 
 let btn = document.querySelectorAll(".btn")
 let blackBtn = document.querySelector("#black-btn")
-let black = document.querySelector("#black-btn")
+
 
 let workingArea = document.querySelector("#working-area");
 let box = document.createElement("div")
@@ -25,7 +25,7 @@ const blackEvent = new Event("specialClick")
 blackBtn.addEventListener("specialClick", (e)=>{
 currentColor = "black"
   current="black"
-black.style.backgroundColor = "red"
+blackBtn.style.backgroundColor = "red"
 
 })
 blackBtn.dispatchEvent(blackEvent)
@@ -97,7 +97,7 @@ let rainbowBtn = document.querySelector("#rainbow-btn")
 let blackShadingBtn = document.querySelector("#black-shading-btn")
 
 colorSelect.addEventListener("click", (e)=>{
-    black.style.backgroundColor = ""    
+    //black.style.backgroundColor = ""    
     if(e.target.id =="rainbow-btn") {currentColor =["red","orange","yellow","green","blue","indigo","violet"];
         current = "rainbow"
         btn.forEach(bt=>bt.classList.toggle("btn2",e.target == bt))
