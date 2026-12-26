@@ -18,7 +18,13 @@ let count = 0
 let clearBtn = document.querySelector("#clear-btn")
 let colorSelect = document.querySelector("#select")
 
+const blackEvent = new Event("specialClick")
+blackBtn.addEventListener("specialClick", (e)=>{
+currentColor = "black"
+black.style.backgroundColor = "red"
 
+})
+blackBtn.dispatchEvent(blackEvent)
   let items;
   let currentColor;
     let colorCount = 0
