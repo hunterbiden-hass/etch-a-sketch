@@ -25,6 +25,7 @@ const blackEvent = new Event("specialClick")
 blackBtn.addEventListener("specialClick", (e)=>{
 currentColor = "black"
   current="black"
+blackBtn.style.backgroundColor = "red"
   
 
 })
