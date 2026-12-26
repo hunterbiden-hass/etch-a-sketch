@@ -4,11 +4,6 @@
 
 
 
-
-
-
-
-
 let btn = document.querySelectorAll(".btn")
 
 let black = document.querySelector("#black-btn")
@@ -90,7 +85,7 @@ form.addEventListener("submit", (e)=>{
      items = document.querySelectorAll(".box-class")
     items.forEach(item => item.remove())
      btn.forEach(bt=>bt.classList.toggle("btn2",false))
-     black.style.backgroundColor = "red"
+     blackBtn.dispatchEvent(blackEvent)
 
 
 })
