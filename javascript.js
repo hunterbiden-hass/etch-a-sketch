@@ -17,6 +17,13 @@ let count = 0
 let clearBtn = document.querySelector("#clear-btn")
 let colorSelect = document.querySelector("#select")
 
+
+
+  let items;
+  let currentColor;
+    let colorCount = 0
+    let colorCount1 = 0
+    let current;
 const blackEvent = new Event("specialClick")
 blackBtn.addEventListener("specialClick", (e)=>{
 currentColor = "black"
@@ -24,11 +31,6 @@ blackBtn.style.backgroundColor = "red"
 
 })
 blackBtn.dispatchEvent(blackEvent)
-  let items;
-  let currentColor;
-    let colorCount = 0
-    let colorCount1 = 0
-    let current;
    
 
 function setGrid(gridChoice){
