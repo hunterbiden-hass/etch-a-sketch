@@ -92,7 +92,6 @@ form.addEventListener("submit", (e)=>{
      btn.forEach(bt=>bt.classList.toggle("btn2",false))
      blackBtn.dispatchEvent(blackEvent)
 
-
 })
 let rainbowBtn = document.querySelector("#rainbow-btn")
 let blackShadingBtn = document.querySelector("#black-shading-btn")
