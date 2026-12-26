@@ -1,17 +1,8 @@
 
 
-
-
-
-
-
-
-
-
-
 let btn = document.querySelectorAll(".btn")
+let blackBtn = document.querySelector("#black-btn")
 
-let black = document.querySelector("#black-btn")
 
 let workingArea = document.querySelector("#working-area");
 let box = document.createElement("div")
@@ -24,11 +15,20 @@ let clearBtn = document.querySelector("#clear-btn")
 let colorSelect = document.querySelector("#select")
 
 
+
   let items;
   let currentColor;
     let colorCount = 0
     let colorCount1 = 0
     let current;
+const blackEvent = new Event("specialClick")
+blackBtn.addEventListener("specialClick", (e)=>{
+currentColor = "black"
+  current="black"
+  
+
+})
+blackBtn.dispatchEvent(blackEvent)
    
 
 function setGrid(gridChoice){
@@ -89,16 +89,14 @@ form.addEventListener("submit", (e)=>{
      workingArea.style.border = ""
      items = document.querySelectorAll(".box-class")
     items.forEach(item => item.remove())
-     btn.forEach(bt=>bt.classList.toggle("btn2",false))
-     black.style.backgroundColor = "red"
-
+btn.forEach(bt=>bt.classList.toggle("btn2",false))
+     blackBtn.dispatchEvent(blackEvent)
 
 })
 let rainbowBtn = document.querySelector("#rainbow-btn")
 let blackShadingBtn = document.querySelector("#black-shading-btn")
 
-colorSelect.addEventListener("click", (e)=>{
-    black.style.backgroundColor = ""    
+colorSelect.addEventListener("click", (e)=>{   
     if(e.target.id =="rainbow-btn") {currentColor =["red","orange","yellow","green","blue","indigo","violet"];
         current = "rainbow"
         btn.forEach(bt=>bt.classList.toggle("btn2",e.target == bt))
@@ -116,12 +114,5 @@ colorSelect.addEventListener("click", (e)=>{
 
     
  })
-let blackBtn = document.querySelector("#black-btn")
-const blackEvent = new Event("specialClick")
-blackBtn.addEventListener("specialClick", (e)=>{
-currentColor = "black"
-black.style.backgroundColor = "red"
 
-})
-blackBtn.dispatchEvent(blackEvent)
 
