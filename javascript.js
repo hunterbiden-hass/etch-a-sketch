@@ -1,11 +1,8 @@
 
 
-
-
-
-
 let btn = document.querySelectorAll(".btn")
 let blackBtn = document.querySelector("#black-btn")
+let black = document.querySelector("#black-btn")
 
 let workingArea = document.querySelector("#working-area");
 let box = document.createElement("div")
