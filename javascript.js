@@ -5,7 +5,7 @@
 
 
 let btn = document.querySelectorAll(".btn")
-
+let blackBtn = document.querySelector("#black-btn")
 let black = document.querySelector("#black-btn")
 
 let workingArea = document.querySelector("#working-area");
@@ -111,7 +111,7 @@ colorSelect.addEventListener("click", (e)=>{
 
     
  })
-let blackBtn = document.querySelector("#black-btn")
+
 const blackEvent = new Event("specialClick")
 blackBtn.addEventListener("specialClick", (e)=>{
 currentColor = "black"
