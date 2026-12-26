@@ -25,6 +25,7 @@ const blackEvent = new Event("specialClick")
 blackBtn.addEventListener("specialClick", (e)=>{
 currentColor = "black"
   current="black"
+blackBtn.style.backgroundColor = "red"
   
 
 })
@@ -33,6 +34,8 @@ blackBtn.dispatchEvent(blackEvent)
 
 function setGrid(gridChoice){
     if (input.value == "")return
+  if(input.value > 100) return alert("Error: Enter value less than or equal to 100")
+  if(input.value < 0) return alert("Error: Enter a positive number)
     workingArea.style.border = "2px solid black"
     box.style.width = `${500/gridChoice}px`
     box.style.height = `${500/gridChoice}px`
@@ -96,7 +99,8 @@ btn.forEach(bt=>bt.classList.toggle("btn2",false))
 let rainbowBtn = document.querySelector("#rainbow-btn")
 let blackShadingBtn = document.querySelector("#black-shading-btn")
 
-colorSelect.addEventListener("click", (e)=>{   
+colorSelect.addEventListener("click", (e)=>{ 
+  blackBtn.style.backgroundColor =""
     if(e.target.id =="rainbow-btn") {currentColor =["red","orange","yellow","green","blue","indigo","violet"];
         current = "rainbow"
         btn.forEach(bt=>bt.classList.toggle("btn2",e.target == bt))
