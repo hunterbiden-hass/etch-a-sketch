@@ -118,11 +118,4 @@ colorSelect.addEventListener("click", (e)=>{
     
  })
 
-const blackEvent = new Event("specialClick")
-blackBtn.addEventListener("specialClick", (e)=>{
-currentColor = "black"
-black.style.backgroundColor = "red"
-
-})
-blackBtn.dispatchEvent(blackEvent)
 
