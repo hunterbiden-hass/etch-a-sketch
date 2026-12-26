@@ -89,7 +89,7 @@ form.addEventListener("submit", (e)=>{
      workingArea.style.border = ""
      items = document.querySelectorAll(".box-class")
     items.forEach(item => item.remove())
-
+btn.forEach(bt=>bt.classList.toggle("btn2",false))
      blackBtn.dispatchEvent(blackEvent)
 
 })
