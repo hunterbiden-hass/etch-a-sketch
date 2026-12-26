@@ -6,7 +6,6 @@
 
 let btn = document.querySelectorAll(".btn")
 let blackBtn = document.querySelector("#black-btn")
-let black = document.querySelector("#black-btn")
 
 let workingArea = document.querySelector("#working-area");
 let box = document.createElement("div")
@@ -21,7 +20,7 @@ let colorSelect = document.querySelector("#select")
 const blackEvent = new Event("specialClick")
 blackBtn.addEventListener("specialClick", (e)=>{
 currentColor = "black"
-black.style.backgroundColor = "red"
+blackBtn.style.backgroundColor = "red"
 
 })
 blackBtn.dispatchEvent(blackEvent)
