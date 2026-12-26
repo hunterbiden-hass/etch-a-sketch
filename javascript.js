@@ -97,7 +97,8 @@ btn.forEach(bt=>bt.classList.toggle("btn2",false))
 let rainbowBtn = document.querySelector("#rainbow-btn")
 let blackShadingBtn = document.querySelector("#black-shading-btn")
 
-colorSelect.addEventListener("click", (e)=>{   
+colorSelect.addEventListener("click", (e)=>{ 
+  blackBtn.style.backgroundColor =""
     if(e.target.id =="rainbow-btn") {currentColor =["red","orange","yellow","green","blue","indigo","violet"];
         current = "rainbow"
         btn.forEach(bt=>bt.classList.toggle("btn2",e.target == bt))
