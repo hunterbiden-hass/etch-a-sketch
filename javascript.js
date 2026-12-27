@@ -26,6 +26,7 @@ blackBtn.addEventListener("specialClick", (e)=>{
 currentColor = "black"
   current="black"
 blackBtn.style.backgroundColor = "red"
+btn.forEach(bt=>bt.classList.toggle("btn2",false))
   
 
 })
@@ -35,10 +36,11 @@ blackBtn.dispatchEvent(blackEvent)
 function setGrid(gridChoice){
     if (input.value == "")return
   if(input.value > 100) return alert("Error: Enter value less than or equal to 100")
-  if(input.value < 0) return alert("Error: Enter a positive number)
+  if(input.value < 0) return alert("Error: Enter a positive number")
     workingArea.style.border = "2px solid black"
     box.style.width = `${500/gridChoice}px`
-    box.style.height = `${500/gridChoice}px`
+    //box.style.height = `${500/gridChoice}px`
+    box.style.alignItems ="stretch"
     box.style.flexGrow = "1"
 for (let i = 0; i < gridChoice * gridChoice; i++){
     workingArea.append(box.cloneNode(true))
@@ -103,11 +105,13 @@ colorSelect.addEventListener("click", (e)=>{
   blackBtn.style.backgroundColor =""
     if(e.target.id =="rainbow-btn") {currentColor =["red","orange","yellow","green","blue","indigo","violet"];
         current = "rainbow"
+        colorCount = 0
         btn.forEach(bt=>bt.classList.toggle("btn2",e.target == bt))
     };
     if(e.target.id == "black-shading-btn"){
         currentColor =["#555D50", "#36454F", "#353839", "#343434", "#1B1B1B", "#010203", "#000000"];
         current = "shadeOfBlack"
+        colorCount1 = 0
         btn.forEach(bt=>bt.classList.toggle("btn2",e.target == bt))
     }
     if(e.target.id == "black-btn"){currentColor= "black"
