@@ -19,7 +19,6 @@ let colorSelect = document.querySelector("#select")
   let items;
   let currentColor;
     let colorCount = 0
-    let colorCount1 = 0
     let current;
 const blackEvent = new Event("specialClick")
 blackBtn.addEventListener("specialClick", (e)=>{
@@ -39,33 +38,30 @@ function setGrid(gridChoice){
   if(input.value < 0) return alert("Error: Enter a positive number")
     workingArea.style.border = "2px solid black"
     box.style.width = `${500/gridChoice}px`
-    //box.style.height = `${500/gridChoice}px`
     box.style.alignItems ="stretch"
     box.style.flexGrow = "1"
   colorCount = 0 
-  colorCount1 = 0
 for (let i = 0; i < gridChoice * gridChoice; i++){
     workingArea.append(box.cloneNode(true))
     
 }}
 
- workingArea.addEventListener("mouseover", (e)=>{
+ workingArea.addEventListener("pointerover", (e)=>{
  if (e.target.className === "box-class"){
     if(current == "rainbow"){
         e.target.style.backgroundColor =currentColor[colorCount]
         colorCount++
-        if(colorCount == currentColor.length - 1){
+        if(colorCount == currentColor.length ){
             colorCount = 0
         }
 
     }
     else if(current == "shadeOfBlack"){
-        e.target.style.backgroundColor =currentColor[colorCount1]
-        console.log(currentColor[colorCount1])
-        colorCount1++
-        if(colorCount1 == currentColor.length - 1){
-            colorCount1 = 0
-        }
+        let level = Number(e.target.dataset.level || 0);
+        level = Math.min(level + 1, 10);
+        e.target.dataset.level = level
+        e.target.style.backgroundColor = `rgba(0,0,0, ${level/10} )`
+       
     }else{  
             e.target.style.backgroundColor =currentColor
 
@@ -110,7 +106,6 @@ colorSelect.addEventListener("click", (e)=>{
         btn.forEach(bt=>bt.classList.toggle("btn2",e.target == bt))
     };
     if(e.target.id == "black-shading-btn"){
-        currentColor =["#555D50", "#36454F", "#353839", "#343434", "#1B1B1B", "#010203", "#000000"];
         current = "shadeOfBlack"
         colorCount1 = 0
         btn.forEach(bt=>bt.classList.toggle("btn2",e.target == bt))
