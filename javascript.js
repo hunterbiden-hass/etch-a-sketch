@@ -42,6 +42,8 @@ function setGrid(gridChoice){
     //box.style.height = `${500/gridChoice}px`
     box.style.alignItems ="stretch"
     box.style.flexGrow = "1"
+  colorCount = 0 
+  colorCount1 = 0
 for (let i = 0; i < gridChoice * gridChoice; i++){
     workingArea.append(box.cloneNode(true))
     
@@ -58,7 +60,6 @@ for (let i = 0; i < gridChoice * gridChoice; i++){
 
     }
     else if(current == "shadeOfBlack"){
-        
         e.target.style.backgroundColor =currentColor[colorCount1]
         console.log(currentColor[colorCount1])
         colorCount1++
