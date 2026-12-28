@@ -47,7 +47,9 @@ for (let i = 0; i < gridChoice * gridChoice; i++){
 }}
 
  workingArea.addEventListener("pointerover", (e)=>{
+    if(e.buttons != 1)return;
  if (e.target.className === "box-class"){
+
     if(current == "rainbow"){
         e.target.style.backgroundColor =currentColor[colorCount]
         colorCount++
